@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base Theme -->
+    <style name="Base.Theme.ApnaSarthi" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+
+    <!-- App Theme (THIS IS USED IN MANIFEST) -->
+    <style name="Theme.ApnaSarthi" parent="Base.Theme.ApnaSarthi" />
+
+</resources>
