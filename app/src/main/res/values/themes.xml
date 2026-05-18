@@ -8,6 +8,6 @@
     </style>
 
     <!-- App Theme (THIS IS USED IN MANIFEST) -->
-    <style name="Theme.ApnaSarthi" parent="Base.Theme.ApnaSarthi" />
+    <style name="Theme.ApnaSarthi" parent="Theme.Material3.DayNight.NoActionBar" />
 
 </resources>

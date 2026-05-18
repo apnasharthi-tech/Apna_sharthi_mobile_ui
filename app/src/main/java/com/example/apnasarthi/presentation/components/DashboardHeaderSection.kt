@@ -10,17 +10,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.apnasarthi.R
+import com.example.apnasarthi.utils.isHindiHelper
 
 @Composable
 fun DashboardHeaderSection(
-    userName: String = "User",
+    userName: String = stringResource(R.string.user),
     isOnline: Boolean = true,
-    onClick : () -> Unit
+    onClick: () -> Unit
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -45,7 +48,7 @@ fun DashboardHeaderSection(
                 ) {
 
                     Text(
-                        text = "Hi, $userName",
+                        text = "${stringResource(R.string.hi)}, $userName",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF0F172A),
@@ -70,7 +73,7 @@ fun DashboardHeaderSection(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "What would you like to do today?",
+                    text = stringResource(R.string.what_to_do_today),
                     fontSize = 13.sp,
                     color = Color(0xFF6B7280),
                     lineHeight = 18.sp
@@ -83,7 +86,7 @@ fun DashboardHeaderSection(
             ) {
 
                 Text(
-                    text = "Apna Sharthi",
+                    text = stringResource(R.string.app_name),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color(0xFF0F5A3D)
@@ -100,7 +103,8 @@ fun DashboardHeaderSection(
                 ) {
 
                     Text(
-                        text = userName.firstOrNull()?.uppercase() ?: "U",
+                        text = if (isHindiHelper()) "U" else userName.firstOrNull()?.uppercase()
+                            ?: "U",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF111827)
@@ -114,5 +118,5 @@ fun DashboardHeaderSection(
 @Preview(showBackground = true)
 @Composable
 fun DashboardHeaderSectionPreview() {
-    DashboardHeaderSection("User"){}
+    DashboardHeaderSection("User") {}
 }

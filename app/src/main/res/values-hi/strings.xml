@@ -1,0 +1,177 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="app_name">अपना सारथी</string>
+    <string name="splash_logo_name">सफर आपका, साथी हम!</string>
+    <string name="splash_footer">सुरक्षित सवारी। भरोसेमंद लोग।</string>
+
+    <string name="home">होम</string>
+    <string name="services">सेवाएं</string>
+    <string name="wallet">वॉलेट</string>
+    <string name="profile">प्रोफाइल</string>
+
+    <string name="brand_footer">अपना सारथी</string>
+    <string name="brand_sub_footer">सरल • भरोसेमंद • भारत के लिए बना</string>
+    <string name="footer_tc">© 2026 सर्वाधिकार सुरक्षित</string>
+
+    <string name="login_tc">जारी रखने पर आप नियम और गोपनीयता नीति से सहमत हैं</string>
+
+    <string name="ask_us">हमसे पूछें</string>
+    <string name="schedule_ride">राइड शेड्यूल करें</string>
+
+    <string name="total">कुल</string>
+    <string name="items">आइटम</string>
+    <string name="item">आइटम</string>
+    <string name="checkout">चेकआउट</string>
+    <string name="ride">राइड</string>
+
+    <string name="place_order_on_whatsApp">व्हाट्सएप पर ऑर्डर करें</string>
+    <string name="confirmation_on_whatsApp">100% सुरक्षित और तुरंत ऑर्डर पुष्टि</string>
+
+    <string name="order_summary">ऑर्डर सारांश</string>
+    <string name="item_in_order">आपके ऑर्डर में आइटम</string>
+
+    <string name="qty">मात्रा</string>
+    <string name="price">कीमत</string>
+    <string name="total_amount">कुल राशि</string>
+
+    <string name="price_with_text_msg">कीमतों में सभी कर शामिल हैं</string>
+
+    <string name="back">वापस</string>
+
+    <string name="essential_delivered_fast">आवश्यक वस्तुएं तेजी से डिलीवर</string>
+
+    <string name="search_item">किराना, फल, डेयरी खोजें...</string>
+
+    <string name="fast_easy_to_learn">तेज़ और आसान उपयोग</string>
+    <string name="comfortable_and_safe_ride">आरामदायक और सुरक्षित राइड</string>
+
+    <string name="selected">चयनित</string>
+
+    <string name="choose_ride">राइड चुनें</string>
+    <string name="choose_service">सेवा चुनें</string>
+
+    <string name="best_provided">सर्वश्रेष्ठ उपलब्ध</string>
+
+    <string name="added">जोड़ा गया</string>
+    <string name="add">जोड़ें</string>
+
+    <string name="customer_details">ग्राहक विवरण</string>
+
+    <string name="delivery_info_use">हम इस जानकारी का उपयोग डिलीवरी के लिए करेंगे</string>
+
+    <string name="full_name">पूरा नाम</string>
+    <string name="enter_name">अपना नाम दर्ज करें</string>
+
+    <string name="phone_number">मोबाइल नंबर</string>
+    <string name="enter_phone">मोबाइल नंबर दर्ज करें</string>
+
+    <string name="pickup_add">पिकअप पता</string>
+
+    <string name="add_placeholder">मकान नंबर, गली, शहर, पिनकोड</string>
+
+    <string name="drop_add">ड्रॉप पता</string>
+    <string name="del_add">डिलीवरी पता</string>
+
+    <string name="data_safe_conf">आपका डेटा सुरक्षित है और केवल ऑर्डर के लिए उपयोग होगा</string>
+
+    <string name="user">उपयोगकर्ता</string>
+    <string name="hi">नमस्ते</string>
+
+    <string name="what_to_do_today">आज आप क्या करना चाहेंगे?</string>
+
+    <string name="search_service">सेवाएं खोजें...</string>
+
+    <string name="no_internet">इंटरनेट कनेक्शन नहीं है</string>
+    <string name="online_msg">आप ऑफलाइन हैं</string>
+
+    <string name="internet_msg">कृपया इंटरनेट जांचें और फिर प्रयास करें</string>
+
+    <string name="retry">पुनः प्रयास करें</string>
+
+    <string name="order_confirm">ऑर्डर सफल</string>
+
+    <string name="order_success_msg">आपका ऑर्डर व्हाट्सएप के माध्यम से सफलतापूर्वक भेज दिया गया है</string>
+
+    <string name="order_details">ऑर्डर विवरण</string>
+    <string name="order_id">ऑर्डर आईडी</string>
+
+    <string name="status">स्थिति</string>
+    <string name="status_pending">पुष्टि लंबित</string>
+
+    <string name="continue_shopping">खरीदारी जारी रखें</string>
+    <string name="back_to_home">होम पर जाएं</string>
+
+    <string name="quick_service">त्वरित सेवा एक्सेस</string>
+
+    <string name="skip">अभी छोड़ें</string>
+    <string name="or">या</string>
+
+    <string name="ready_for_place_order">ऑर्डर करने के लिए तैयार</string>
+    <string name="whatsApp_conf">व्हाट्सएप के माध्यम से तेज पुष्टि</string>
+
+    <string name="secure_order_conf">सुरक्षित ऑर्डर पुष्टि</string>
+
+    <string name="your_cart">आपकी कार्ट</string>
+
+    <string name="prees_back_again">बाहर निकलने के लिए फिर से दबाएं</string>
+
+    <string name="exit">बाहर निकलें</string>
+
+    <string name="order_essentials">आवश्यक वस्तुएं ऑर्डर करें</string>
+    <string name="farming_support">कृषि सहायता</string>
+    <string name="book_services">सेवाएं बुक करें</string>
+    <string name="transport_services">परिवहन सेवाएं</string>
+    <string name="sell_products">उत्पाद बेचें</string>
+    <string name="online_services">ऑनलाइन सेवाएं</string>
+    <string name="help_support">सहायता</string>
+
+    <string name="fast_and_safe_ride">तेज़ और सुरक्षित राइड</string>
+    <string name="grocery_dele">घर तक किराना डिलीवरी</string>
+    <string name="book_service_msg">इलेक्ट्रीशियन, प्लंबर, कारपेंटर</string>
+
+    <string name="sell_prod_msg">घर से आसानी से कमाई करें</string>
+
+    <string name="online_services_msg">डिजिटल और सरकारी सेवाएं आपके हाथों में</string>
+
+    <string name="working">इस पर काम चल रहा है...</string>
+
+    <string name="welcome_text">अपना सारथी में आपका स्वागत है</string>
+    <string name="welcome_sub_text">भारत का सबसे स्मार्ट साथी</string>
+
+    <string name="continue_txt">जारी रखें</string>
+
+    <string name="fresh_essential_fast_del">ताज़ा सामान तेज़ डिलीवरी</string>
+
+    <string name="fresh">ताज़ा</string>
+    <string name="best_price">सबसे अच्छी कीमत</string>
+
+    <string name="account_settings">खाता सेटिंग</string>
+    <string name="my_orders">मेरे ऑर्डर</string>
+    <string name="payment_methods">भुगतान विधि</string>
+    <string name="support">सहायता</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="my_setting">सेटिंग</string>
+    <string name="logout">लॉगआउट</string>
+
+    <string name="account_settings_clicked">खाता सेटिंग खोली गई</string>
+    <string name="my_orders_clicked">मेरे ऑर्डर खोले गए</string>
+    <string name="payment_methods_clicked">भुगतान विधि खोली गई</string>
+    <string name="support_clicked">सहायता खोली गई</string>
+    <string name="privacy_policy_clicked">गोपनीयता नीति खोली गई</string>
+    <string name="my_setting_clicked">सेटिंग खोली गई</string>
+    <string name="logout_clicked">लॉगआउट किया गया</string>
+
+    <string name="confirm_logout">लॉगआउट की पुष्टि</string>
+
+    <string name="logout_msg">आप लॉगआउट हो जाएंगे। क्या आप जारी रखना चाहते हैं?</string>
+
+    <string name="cancel">रद्द करें</string>
+
+    <string name="language">भाषा</string>
+    <string name="language_clicked">भाषा चुनी गई</string>
+
+    <string name="select_language">भाषा चुनें</string>
+    <string name="english">अंग्रेज़ी</string>
+    <string name="hindi">हिंदी</string>
+
+</resources>

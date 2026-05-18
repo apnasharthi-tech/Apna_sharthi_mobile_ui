@@ -1,5 +1,6 @@
 package com.example.apnasarthi.presentation.screens
 
+import android.app.Activity
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,16 +21,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
 import com.example.apnasarthi.presentation.components.BrandFooter
 import com.example.apnasarthi.presentation.components.NetworkDialog
 import com.example.apnasarthi.presentation.navigation.Screen
 import com.example.apnasarthi.utils.NetworkMonitor
+import com.example.apnasarthi.R
+import com.example.apnasarthi.utils.LanguageHelper
+import com.example.apnasarthi.utils.isHindiHelper
 
 @Composable
 fun ProfileScreen(
@@ -37,6 +40,7 @@ fun ProfileScreen(
 ) {
 
     val context = LocalContext.current
+    val activity = context as? Activity
     var showLogoutDialog by remember { mutableStateOf(false) }
 
     val networkMonitor = remember { NetworkMonitor(context) }
@@ -48,32 +52,34 @@ fun ProfileScreen(
             onRetry = {
                 // manual refresh
                 networkMonitor.checkNow()
-            }
-        )
+            })
     }
 
+    var showLanguageDialog by remember { mutableStateOf(false) }
+
     val menuItems = listOf(
-        "Account Settings" to Icons.Outlined.Person,
-        "My Orders" to Icons.Outlined.ShoppingCart,
-        "Payment Methods" to Icons.Outlined.Wallet,
-        "Support" to Icons.Outlined.SupportAgent,
-        "Privacy Policy" to Icons.Outlined.Lock,
-        "Logout" to Icons.Outlined.ExitToApp
+        stringResource(R.string.account_settings) to Icons.Outlined.Person,
+        stringResource(R.string.my_orders) to Icons.Outlined.ShoppingCart,
+        stringResource(R.string.payment_methods) to Icons.Outlined.Wallet,
+        stringResource(R.string.privacy_policy) to Icons.Outlined.Lock,
+        stringResource(R.string.language) to Icons.Outlined.Language,
+        stringResource(R.string.logout) to Icons.Outlined.ExitToApp
     )
 
     val toastMessages = listOf(
-        "Account Settings Clicked",
-        "My Orders Clicked",
-        "Payment Methods Clicked",
-        "Support Clicked",
-        "Privacy Policy Clicked",
-        "Logout Clicked"
+        stringResource(R.string.account_settings_clicked),
+        stringResource(R.string.my_orders_clicked),
+        stringResource(R.string.payment_methods_clicked),
+        stringResource(R.string.privacy_policy_clicked),
+        stringResource(R.string.language_clicked),
+        stringResource(R.string.logout_clicked)
     )
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
+            .navigationBarsPadding()
             .background(Color(0xFFF6F7F9))
             .padding(horizontal = 20.dp)
     ) {
@@ -85,17 +91,16 @@ fun ProfileScreen(
 
             Icon(
                 imageVector = Icons.Outlined.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = stringResource(R.string.back),
                 tint = Color(0xFF111827),
                 modifier = Modifier
                     .size(26.dp)
-                    .clickable { navController.popBackStack() }
-            )
+                    .clickable { navController.popBackStack() })
 
             Spacer(modifier = Modifier.width(14.dp))
 
             Text(
-                text = "Profile",
+                text = stringResource(R.string.profile),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF111827)
@@ -113,8 +118,7 @@ fun ProfileScreen(
         ) {
 
             Row(
-                modifier = Modifier.padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically
             ) {
 
                 Box(
@@ -138,7 +142,7 @@ fun ProfileScreen(
                 Column {
 
                     Text(
-                        text = "User",
+                        text = stringResource(R.string.user),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF111827)
@@ -147,9 +151,7 @@ fun ProfileScreen(
                     Spacer(modifier = Modifier.height(3.dp))
 
                     Text(
-                        text = "user@email.com",
-                        fontSize = 13.sp,
-                        color = Color(0xFF6B7280)
+                        text = "user@email.com", fontSize = 13.sp, color = Color(0xFF6B7280)
                     )
                 }
             }
@@ -158,7 +160,7 @@ fun ProfileScreen(
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
-            text = "Settings",
+            text = stringResource(R.string.my_setting),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF6B7280)
@@ -167,20 +169,21 @@ fun ProfileScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         // MENU
+        val logout = stringResource(R.string.logout)
+        val language = stringResource(R.string.language)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             menuItems.forEachIndexed { index, item ->
-
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            if (item.first == "Logout") {
+                            if (item.first == logout) {
                                 showLogoutDialog = true
+                            } else if (item.first == language) {
+                                showLanguageDialog = true
                             } else {
                                 Toast.makeText(
-                                    context,
-                                    toastMessages[index],
-                                    Toast.LENGTH_SHORT
+                                    context, toastMessages[index], Toast.LENGTH_SHORT
                                 ).show()
                             }
                         },
@@ -190,8 +193,7 @@ fun ProfileScreen(
                 ) {
 
                     Row(
-                        modifier = Modifier
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
 
@@ -231,7 +233,7 @@ fun ProfileScreen(
 
                 title = {
                     Text(
-                        text = "Confirm Logout",
+                        text = stringResource(R.string.confirm_logout),
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp,
                         color = Color(0xFF111827)
@@ -240,7 +242,7 @@ fun ProfileScreen(
 
                 text = {
                     Text(
-                        text = "You will be signed out of your account. Do you want to continue?",
+                        text = stringResource(R.string.logout_msg),
                         fontSize = 14.sp,
                         color = Color(0xFF6B7280)
                     )
@@ -252,17 +254,16 @@ fun ProfileScreen(
 
                             showLogoutDialog = false
 
-                            // 🔥 OPTIONAL (IMPORTANT in real apps)
+                            // OPTIONAL (IMPORTANT in real apps)
                             // userPreferences.clearSession()
 
                             navController.navigate(Screen.Login.route) {
                                 popUpTo(0) { inclusive = true }
                                 launchSingleTop = true
                             }
-                        }
-                    ) {
+                        }) {
                         Text(
-                            text = "Logout",
+                            text = stringResource(R.string.logout),
                             color = Color(0xFFDC2626),
                             fontWeight = FontWeight.Bold
                         )
@@ -271,24 +272,86 @@ fun ProfileScreen(
 
                 dismissButton = {
                     TextButton(
-                        onClick = { showLogoutDialog = false }
-                    ) {
+                        onClick = { showLogoutDialog = false }) {
                         Text(
-                            text = "Cancel",
+                            text = stringResource(R.string.cancel),
                             color = Color(0xFF0F5A3D),
                             fontWeight = FontWeight.Medium
                         )
                     }
+                })
+        }
+
+        if (showLanguageDialog) {
+
+            AlertDialog(onDismissRequest = { showLanguageDialog = false }, title = {
+                Text(text = stringResource(R.string.language))
+            }, text = {
+                Column {
+
+                    Text(
+                        text = stringResource(R.string.select_language), color = Color.Gray
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // English
+                    Text(
+                        text = stringResource(R.string.english),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                if (isHindiHelper()) {
+                                    showLanguageDialog = false
+
+                                    activity?.let {
+                                        LanguageHelper.changeLanguage(it, "en")
+                                    }
+                                } else {
+                                    Toast.makeText(
+                                        activity,
+                                        "English is already selected",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                            .padding(12.dp))
+
+                    // Hindi
+                    Text(
+                        text = stringResource(R.string.hindi),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                if (!isHindiHelper()) {
+                                    showLanguageDialog = false
+
+                                    activity?.let {
+                                        LanguageHelper.changeLanguage(it, "hi")
+                                    }
+                                } else {
+                                    Toast.makeText(
+                                        activity,
+                                        "हिंदी पहले से ही चयनित है",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                            .padding(12.dp))
                 }
-            )
+            }, confirmButton = {}, dismissButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text("Cancel")
+                }
+            })
         }
 
         BrandFooter()
     }
 }
-
-@Preview(showBackground = true)
-@Composable
-fun ProfileScreenPreview() {
-    ProfileScreen(navController = rememberNavController())
-}
+//
+//@Preview(showBackground = true)
+//@Composable
+//fun ProfileScreenPreview() {
+//    ProfileScreen(navController = rememberNavController())
+//}

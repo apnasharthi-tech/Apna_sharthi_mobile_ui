@@ -7,12 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.apnasarthi.ui.theme.brandFooterApnaSharthi
 import com.example.apnasarthi.ui.theme.brandFooterTextIndia
 import com.example.apnasarthi.ui.theme.brandFooterTextTAndC
+import com.example.apnasarthi.R
 
 @Composable
 fun BrandFooter() {
@@ -32,7 +34,7 @@ fun BrandFooter() {
         )
 
         Text(
-            text = "ApnaSharthi",
+            text = stringResource(R.string.brand_footer),
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
             color = brandFooterApnaSharthi,
@@ -42,7 +44,7 @@ fun BrandFooter() {
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Simple • Reliable • Built for India",
+            text = stringResource(R.string.brand_sub_footer),
             fontSize = 12.sp,
             color = brandFooterTextIndia
         )
@@ -50,7 +52,7 @@ fun BrandFooter() {
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "© 2026 All rights reserved",
+            text = stringResource(R.string.footer_tc),
             fontSize = 11.sp,
             color = brandFooterTextTAndC
         )

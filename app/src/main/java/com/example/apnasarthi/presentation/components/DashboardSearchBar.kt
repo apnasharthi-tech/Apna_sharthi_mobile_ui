@@ -15,10 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.apnasarthi.R
 
 @Composable
 fun DashboardSearchBar(
@@ -34,7 +36,7 @@ fun DashboardSearchBar(
             .height(52.dp)
             .background(Color.White, RoundedCornerShape(14.dp))
             .clickable {
-                // 🔥 ONE TAP ANYWHERE OPENS KEYBOARD
+                // ONE TAP ANYWHERE OPENS KEYBOARD
                 focusRequester.requestFocus()
             }
             .padding(horizontal = 14.dp),
@@ -66,7 +68,7 @@ fun DashboardSearchBar(
 
                     if (value.text.isEmpty()) {
                         Text(
-                            text = "Search services...",
+                            text = stringResource(R.string.search_service),
                             color = Color.Gray,
                             fontSize = 14.sp
                         )

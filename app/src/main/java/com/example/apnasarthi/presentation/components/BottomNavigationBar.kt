@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.apnasarthi.domain.model.BottomNavItem
 import com.example.apnasarthi.ui.theme.thirdGreen
+import com.example.apnasarthi.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun BottomNavigationBar(
@@ -28,10 +30,10 @@ fun BottomNavigationBar(
 ) {
 
     val items = listOf(
-        BottomNavItem("Home", Icons.Outlined.Home),
-        BottomNavItem("Services", Icons.Outlined.SupportAgent),
-        BottomNavItem("Wallet", Icons.Outlined.Wallet),
-        BottomNavItem("Profile", Icons.Outlined.AccountCircle)
+        BottomNavItem(stringResource(R.string.home), Icons.Outlined.Home),
+        BottomNavItem(stringResource(R.string.services), Icons.Outlined.SupportAgent),
+        BottomNavItem(stringResource(R.string.wallet), Icons.Outlined.Wallet),
+        BottomNavItem(stringResource(R.string.profile), Icons.Outlined.AccountCircle)
     )
 
     Row(

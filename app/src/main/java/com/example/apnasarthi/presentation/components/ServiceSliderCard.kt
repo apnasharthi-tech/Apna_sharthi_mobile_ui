@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -22,10 +23,11 @@ import coil.compose.AsyncImage
 import com.example.apnasarthi.domain.model.ServiceBanner
 import kotlinx.coroutines.delay
 import kotlin.math.abs
+import com.example.apnasarthi.R
 
 @Composable
 fun ServiceSliderCard(
-    title: String = "Quick Service Access",
+    title: String = stringResource(R.string.quick_service),
     banners: List<ServiceBanner>
 ) {
 

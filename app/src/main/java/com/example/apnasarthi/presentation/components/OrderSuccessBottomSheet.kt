@@ -13,10 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.apnasarthi.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,7 +92,7 @@ fun OrderSuccessBottomSheet(
 
             // Title
             Text(
-                text = "Order Confirmed",
+                text = stringResource(R.string.order_confirm),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -100,7 +102,7 @@ fun OrderSuccessBottomSheet(
 
             // Subtitle
             Text(
-                text = "Your order has been successfully placed via WhatsApp. Our team will contact you shortly.",
+                text = stringResource(R.string.order_success_msg),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -122,7 +124,7 @@ fun OrderSuccessBottomSheet(
                 ) {
 
                     Text(
-                        text = "Order Details",
+                        text = stringResource(R.string.order_details),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -135,7 +137,7 @@ fun OrderSuccessBottomSheet(
                     ) {
 
                         Text(
-                            text = "Order ID",
+                            text = stringResource(R.string.order_id),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
@@ -159,12 +161,12 @@ fun OrderSuccessBottomSheet(
                     ) {
 
                         Text(
-                            text = "Status",
+                            text = stringResource(R.string.status),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
                         Text(
-                            text = "Pending Confirmation",
+                            text = stringResource(R.string.status_pending),
                             color = Color(0xFF10B981),
                             fontWeight = FontWeight.SemiBold
                         )
@@ -187,7 +189,7 @@ fun OrderSuccessBottomSheet(
             ) {
 
                 Text(
-                    text = "Continue Shopping",
+                    text = stringResource(R.string.continue_shopping),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -200,7 +202,7 @@ fun OrderSuccessBottomSheet(
                 onClick = onDismiss
             ) {
                 Text(
-                    text = "Back to Home",
+                    text = stringResource(R.string.back_to_home),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

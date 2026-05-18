@@ -7,10 +7,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.apnasarthi.domain.model.CartItem
+import com.example.apnasarthi.R
 
 @Composable
 fun CartItemCard(
@@ -27,7 +29,7 @@ fun CartItemCard(
 
         // HEADER
         Text(
-            text = "Order Summary",
+            text = stringResource(R.string.order_summary),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF111827)
@@ -36,7 +38,7 @@ fun CartItemCard(
         Spacer(Modifier.height(4.dp))
 
         Text(
-            text = "${items.size} items in your order",
+            text = "${items.size} ${stringResource(R.string.item_in_order)}",
             style = MaterialTheme.typography.bodySmall,
             color = Color.Gray
         )
@@ -51,21 +53,21 @@ fun CartItemCard(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = "Item",
+                text = stringResource(R.string.item),
                 modifier = Modifier.weight(1f),
                 color = Color(0xFF6B7280),
                 fontWeight = FontWeight.SemiBold
             )
 
             Text(
-                text = "Qty",
+                text = stringResource(R.string.qty),
                 modifier = Modifier.width(50.dp),
                 color = Color(0xFF6B7280),
                 fontWeight = FontWeight.SemiBold
             )
 
             Text(
-                text = "Price",
+                text = stringResource(R.string.price),
                 modifier = Modifier.width(90.dp),
                 color = Color(0xFF6B7280),
                 fontWeight = FontWeight.SemiBold
@@ -119,7 +121,7 @@ fun CartItemCard(
         ) {
 
             Text(
-                text = "Total Amount",
+                text = stringResource(R.string.total_amount),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
@@ -138,7 +140,7 @@ fun CartItemCard(
 
         // FOOTER NOTE
         Text(
-            text = "Prices include all applicable taxes",
+            text = stringResource(R.string.price_with_text_msg),
             style = MaterialTheme.typography.bodySmall,
             color = Color.Gray
         )

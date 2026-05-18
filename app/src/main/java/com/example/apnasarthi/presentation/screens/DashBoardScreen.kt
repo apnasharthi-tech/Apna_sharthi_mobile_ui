@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,6 +45,7 @@ import com.example.apnasarthi.presentation.viewmodels.OrderViewModel
 import com.example.apnasarthi.utils.NetworkMonitor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.example.apnasarthi.R
 
 @Composable
 fun DashBoardScreen(navController: NavController) {
@@ -70,6 +72,9 @@ fun DashBoardScreen(navController: NavController) {
         )
     }
 
+    val pressBackAgain = stringResource(R.string.prees_back_again)
+    val exit = stringResource(R.string.exit)
+
     BackHandler {
         if (backPressedOnce) {
             (context as? ComponentActivity)?.finish()
@@ -78,8 +83,8 @@ fun DashBoardScreen(navController: NavController) {
 
             scope.launch {
                 snackbarHostState.showSnackbar(
-                    message = "Press back again to exit",
-                    actionLabel = "Exit",
+                    message = pressBackAgain,
+                    actionLabel = exit,
                     duration = SnackbarDuration.Short
                 )
             }
@@ -94,39 +99,39 @@ fun DashBoardScreen(navController: NavController) {
     var searchText by remember { mutableStateOf(TextFieldValue("")) }
 
     val sampleCategories = listOf(
-        HomeCategory(1, "Order Essentials", Icons.Outlined.Home),
-        HomeCategory(2, "Farming Support", Icons.Outlined.SupportAgent),
-        HomeCategory(3, "Book Services", Icons.Outlined.DirectionsCar),
-        HomeCategory(4, "Transport Services", Icons.Outlined.Wallet),
-        HomeCategory(5, "Sell Products", Icons.Outlined.AccountCircle),
-        HomeCategory(6, "Online Services", Icons.Outlined.DirectionsCar),
-        HomeCategory(7, "Help & Support", Icons.Outlined.SupportAgent)
+        HomeCategory(1, stringResource(R.string.order_essentials), Icons.Outlined.Home),
+        HomeCategory(2, stringResource(R.string.farming_support), Icons.Outlined.SupportAgent),
+        HomeCategory(3, stringResource(R.string.book_services), Icons.Outlined.DirectionsCar),
+        HomeCategory(4, stringResource(R.string.transport_services), Icons.Outlined.Wallet),
+        HomeCategory(5, stringResource(R.string.sell_products), Icons.Outlined.AccountCircle),
+        HomeCategory(6, stringResource(R.string.online_services), Icons.Outlined.DirectionsCar),
+        HomeCategory(7, stringResource(R.string.help_support), Icons.Outlined.SupportAgent)
     )
 
     val banners = listOf(
         ServiceBanner(
-            "Transport",
-            "Fast & safe rides near you",
+            stringResource(R.string.transport_services),
+            stringResource(R.string.fast_and_safe_ride),
             "https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg",
             Color(0xFF0F5A3D)
         ), ServiceBanner(
-            "Order Essentials",
-            "Daily groceries at your doorstep",
+            stringResource(R.string.order_essentials),
+            stringResource(R.string.grocery_dele),
             "https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg",
             Color(0xFF1E88E5)
         ), ServiceBanner(
-            "Book Services",
-            "Electrician, Plumber, Carpenter",
+            stringResource(R.string.book_services),
+            stringResource(R.string.book_service_msg),
             "https://images.pexels.com/photos/4239146/pexels-photo-4239146.jpeg",
             Color(0xFFFF8F00)
         ), ServiceBanner(
-            "Sell Products",
-            "Earn money from home easily",
+            stringResource(R.string.sell_products),
+            stringResource(R.string.sell_prod_msg),
             "https://images.pexels.com/photos/264547/pexels-photo-264547.jpeg",
             Color(0xFF8E24AA)
         ), ServiceBanner(
-            "Online Services",
-            "Digital & government services at your fingertips",
+            stringResource(R.string.online_services),
+            stringResource(R.string.online_services_msg),
             "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
             Color(0xFF3D9B66)
         )
@@ -163,6 +168,7 @@ fun DashBoardScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
+                .navigationBarsPadding()
                 .background(Color(0xFFF4F7F5))
         ) {
 
@@ -174,7 +180,7 @@ fun DashBoardScreen(navController: NavController) {
 
                 // HEADER (ALWAYS VISIBLE)
                 item {
-                    DashboardHeaderSection("User") {
+                    DashboardHeaderSection(stringResource(R.string.user)) {
                         // remove spotlight if any
                         spotlightIndex = -1
 
@@ -194,14 +200,17 @@ fun DashBoardScreen(navController: NavController) {
                 // SLIDER
                 item {
                     ServiceSliderCard(
-                        title = "Quick Service Access", banners = banners
+                        title = stringResource(R.string.quick_service), banners = banners
                     )
                 }
 
                 // SERVICES GRID (FILTERED)
                 item {
+                    val toastMsg = stringResource(R.string.working)
                     ServiceCategoryGrid(
-                        title = "Services", categories = filteredCategories, onClick = { category ->
+                        title = stringResource(R.string.services),
+                        categories = filteredCategories,
+                        onClick = { category ->
                             when (category.catId) {
                                 1 -> {
                                     navController.currentBackStackEntry?.savedStateHandle?.set(
@@ -259,7 +268,9 @@ fun DashBoardScreen(navController: NavController) {
 
                                 else -> {
                                     Toast.makeText(
-                                        context, "Working on this....", Toast.LENGTH_SHORT
+                                        context,
+                                        toastMsg,
+                                        Toast.LENGTH_SHORT
                                     ).show()
                                 }
                             }
@@ -298,7 +309,9 @@ fun DashBoardScreen(navController: NavController) {
                     ) {
 
                         ServiceCategoryGrid(
-                            title = "Services", categories = filteredCategories, onClick = {})
+                            title = stringResource(R.string.services),
+                            categories = filteredCategories,
+                            onClick = {})
                     }
                 }
             }

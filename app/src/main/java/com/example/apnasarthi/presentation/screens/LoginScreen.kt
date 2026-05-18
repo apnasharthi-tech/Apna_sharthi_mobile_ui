@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -27,6 +28,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -39,6 +41,7 @@ import com.example.apnasarthi.presentation.components.SkipSection
 import com.example.apnasarthi.presentation.navigation.Screen
 import com.example.apnasarthi.ui.theme.lightAppBg
 import com.example.apnasarthi.utils.NetworkMonitor
+import com.example.apnasarthi.R
 
 @Composable
 fun LoginScreen(navController: NavController) {
@@ -82,6 +85,7 @@ fun LoginScreen(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
+            .navigationBarsPadding()
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
@@ -105,8 +109,8 @@ fun LoginScreen(navController: NavController) {
 
             // TOP SECTION
             LoginHeader(
-                "Welcome to Apna Sharthi",
-                "India’s smartest partner"
+                stringResource(R.string.welcome_text),
+                stringResource(R.string.welcome_sub_text)
             )
 
             Spacer(modifier = Modifier.height(28.dp))
@@ -128,7 +132,7 @@ fun LoginScreen(navController: NavController) {
                         Screen.Dashboard.route
                     ) {
                         popUpTo(0)
-                        
+
                         launchSingleTop = true
                     }
                 }
@@ -138,7 +142,7 @@ fun LoginScreen(navController: NavController) {
 
             // CONTINUE BUTTON
             LoginBottomSection(
-                "Continue",
+                stringResource(R.string.continue_txt),
                 enabled = isPhoneValid,
                 onContinue = {
 

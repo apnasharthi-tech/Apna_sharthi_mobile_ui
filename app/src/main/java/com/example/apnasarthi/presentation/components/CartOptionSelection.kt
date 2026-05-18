@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -58,11 +59,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import coil.compose.AsyncImage
 import com.example.apnasarthi.presentation.navigation.Screen
 import com.example.apnasarthi.presentation.ui.rememberImeState
 import com.example.apnasarthi.ui.theme.Background
@@ -82,6 +88,9 @@ import com.example.apnasarthi.utils.CommonUtils
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.example.apnasarthi.utils.NetworkMonitor
+import com.example.apnasarthi.R
+import com.example.apnasarthi.utils.CommonUtils.getBitmapFronString
+import com.example.apnasarthi.utils.isHindiHelper
 
 @Composable
 fun CartOptionSelection(navController: NavController) {
@@ -109,15 +118,26 @@ fun CartOptionSelection(navController: NavController) {
         .previousBackStackEntry
         ?.savedStateHandle
         ?.get<String>("service_title")
-        ?: "Order Essentials"
+        ?: stringResource(R.string.order_essentials)
 
-    val categories = when (title) {
-        "Farming Support" -> CommonUtils.farmCategories
-        "Book Services" -> CommonUtils.bookCategories
-        "Transport Services" -> CommonUtils.transportCategories
-        "Sell Products" -> CommonUtils.sellCategories
-        "Online Services" -> CommonUtils.onlineCategories
-        else -> CommonUtils.farmCategories
+    val categories = if (isHindiHelper()) {
+        when (title) {
+            stringResource(R.string.farming_support) -> CommonUtils.farmCategoriesHi
+            stringResource(R.string.book_services) -> CommonUtils.bookCategoriesHi
+            stringResource(R.string.transport_services) -> CommonUtils.transportCategoriesHi
+            stringResource(R.string.sell_products) -> CommonUtils.sellCategoriesHi
+            stringResource(R.string.online_services) -> CommonUtils.onlineCategoriesHi
+            else -> CommonUtils.farmCategoriesHi
+        }
+    } else {
+        when (title) {
+            stringResource(R.string.farming_support) -> CommonUtils.farmCategoriesEn
+            stringResource(R.string.book_services) -> CommonUtils.bookCategoriesEn
+            stringResource(R.string.transport_services) -> CommonUtils.transportCategoriesEn
+            stringResource(R.string.sell_products) -> CommonUtils.sellCategoriesEn
+            stringResource(R.string.online_services) -> CommonUtils.onlineCategoriesEn
+            else -> CommonUtils.farmCategoriesEn
+        }
     }
 
     var selectedCategory by remember {
@@ -194,7 +214,7 @@ fun CartOptionSelection(navController: NavController) {
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = Color(0xFF111827),
                             modifier = Modifier
                                 .size(26.dp)
@@ -214,7 +234,7 @@ fun CartOptionSelection(navController: NavController) {
                         )
 
                         Text(
-                            text = "Essentials delivered fast",
+                            text = stringResource(R.string.essential_delivered_fast),
                             color = TextSecondary,
                             style = MaterialTheme.typography.bodySmall
                         )
@@ -229,7 +249,7 @@ fun CartOptionSelection(navController: NavController) {
                     onValueChange = { searchQuery = it },
                     placeholder = {
                         Text(
-                            "Search groceries, fruits, dairy...",
+                            stringResource(R.string.search_item),
                             color = TextSecondary
                         )
                     },
@@ -313,6 +333,8 @@ fun CartOptionSelection(navController: NavController) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
                 .padding(paddingValues)
                 .padding(
                     bottom = bottomPadding
@@ -402,7 +424,7 @@ fun CartOptionSelection(navController: NavController) {
             Spacer(Modifier.height(12.dp))
 
             // ---------------- PRODUCT GRID ----------------
-            if (title == "Transport Services" || title == "Online Services") {
+            if (title == stringResource(R.string.transport_services) || title == stringResource(R.string.online_services)) {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(2),
                     state = gridState,
@@ -415,17 +437,37 @@ fun CartOptionSelection(navController: NavController) {
                 ) {
                     items(filteredItems) { item ->
                         val isSelected = selectedItems[item.name] == true
-                        val emoji = when (item.name) {
-                            "Bike Ride" -> "🏍️"
-                            "Auto Ride" -> "🛺"
-                            "Car Ride" -> "🚗"
-                            else -> "\uD83C\uDFDB\uFE0F"
+
+                        val emoji = if (isHindiHelper()) {
+                            when (item.name) {
+                                "बाइक राइड" -> "🏍️"
+                                "ऑटो राइड" -> "🛺"
+                                "कार राइड" -> "🚗"
+                                else -> "\uD83C\uDFDB\uFE0F"
+                            }
+                        } else {
+                            when (item.name) {
+                                "Bike Ride" -> "🏍️"
+                                "Auto Ride" -> "🛺"
+                                "Car Ride" -> "🚗"
+                                else -> "\uD83C\uDFDB\uFE0F"
+                            }
                         }
-                        val rideTime = when (item.name) {
-                            "Bike Ride" -> "2 min away"
-                            "Auto Ride" -> "4 min away"
-                            "Car Ride" -> "6 min away"
-                            else -> "Easy to learn"
+
+                        val rideTime = if (isHindiHelper()) {
+                            when (item.name) {
+                                "बाइक राइड" -> "2 मिनट दूर"
+                                "ऑटो राइड" -> "4 मिनट दूर"
+                                "कार राइड" -> "6 मिनट दूर"
+                                else -> "सीखने में आसान"
+                            }
+                        } else {
+                            when (item.name) {
+                                "Bike Ride" -> "2 min away"
+                                "Auto Ride" -> "4 min away"
+                                "Car Ride" -> "6 min away"
+                                else -> "Easy to learn"
+                            }
                         }
 
                         Card(
@@ -518,10 +560,25 @@ fun CartOptionSelection(navController: NavController) {
 
                                 Spacer(Modifier.height(6.dp))
 
-                                // SUBTITLE
-                                if (title == "Online Services") {
+                                // PRICE
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+
                                     Text(
-                                        text = "Fast & easy to learn",
+                                        text = "₹${item.price} ${item.type}",
+                                        color = PrimaryGreen,
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                }
+
+                                Spacer(Modifier.height(10.dp))
+
+                                // SUBTITLE
+                                if (title == stringResource(R.string.online_services)) {
+                                    Text(
+                                        text = stringResource(R.string.fast_easy_to_learn),
                                         style = MaterialTheme.typography.bodySmall,
                                         color =
                                             if (isSelected)
@@ -531,7 +588,7 @@ fun CartOptionSelection(navController: NavController) {
                                     )
                                 } else {
                                     Text(
-                                        text = "Comfortable & fast ride",
+                                        text = stringResource(R.string.comfortable_and_safe_ride),
                                         style = MaterialTheme.typography.bodySmall,
                                         color =
                                             if (isSelected)
@@ -565,20 +622,20 @@ fun CartOptionSelection(navController: NavController) {
                                             else Color(0xFF0F172A)
                                     )
                                 ) {
-                                    if (title == "Online Services") {
+                                    if (title == stringResource(R.string.online_services)) {
                                         Text(
                                             text =
                                                 if (isSelected)
-                                                    "Selected"
-                                                else "Choose Service",
+                                                    stringResource(R.string.selected)
+                                                else stringResource(R.string.choose_service),
                                             fontWeight = FontWeight.Bold
                                         )
                                     } else {
                                         Text(
                                             text =
                                                 if (isSelected)
-                                                    "Selected"
-                                                else "Choose Ride",
+                                                    stringResource(R.string.selected)
+                                                else stringResource(R.string.choose_ride),
                                             fontWeight = FontWeight.Bold
                                         )
                                     }
@@ -638,19 +695,40 @@ fun CartOptionSelection(navController: NavController) {
                                             )
                                         )
                                 ) {
-                                    // ICON
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.Center)
-                                            .size(58.dp)
-                                            .clip(CircleShape)
-                                            .background(Color.White),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            text = "🚜",
-                                            fontSize = 28.sp
+
+                                    if (title == stringResource(R.string.farming_support)) {
+                                        // IMAGE
+                                        val bitmap = remember(item.name) {
+                                            getBitmapFronString(item.image)
+                                        }
+
+                                        AsyncImage(
+                                            model = bitmap,
+                                            contentDescription = null,
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .padding(12.dp),
+                                            contentScale = ContentScale.Fit,
+                                            colorFilter = ColorFilter.tint(
+                                                Color.White,
+                                                blendMode = BlendMode.DstIn
+                                            )
                                         )
+                                    } else {
+                                        // ICON
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.Center)
+                                                .size(58.dp)
+                                                .clip(CircleShape)
+                                                .background(Color.White),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = "🚜",
+                                                fontSize = 28.sp
+                                            )
+                                        }
                                     }
 
                                     // BADGE
@@ -692,7 +770,7 @@ fun CartOptionSelection(navController: NavController) {
 
                                 // SUBTITLE
                                 Text(
-                                    text = "Bests provided",
+                                    text = stringResource(R.string.best_provided),
                                     color = Color(0xFF6B7280),
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 1
@@ -707,9 +785,9 @@ fun CartOptionSelection(navController: NavController) {
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
 
-                                    if (title != "Book Services") {
+                                    if (title != stringResource(R.string.book_services)) {
                                         Text(
-                                            text = "₹${item.price}",
+                                            text = "₹${item.price} ${item.type}",
                                             color = Color(0xFF111827),
                                             fontWeight = FontWeight.ExtraBold,
                                             style = MaterialTheme.typography.titleMedium
@@ -764,9 +842,9 @@ fun CartOptionSelection(navController: NavController) {
                                     Text(
                                         text =
                                             if (isSelected)
-                                                "Added"
+                                                stringResource(R.string.added)
                                             else
-                                                "+ Add",
+                                                "+ ${stringResource(R.string.add)}",
                                         color = Color.White,
                                         fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.bodyMedium

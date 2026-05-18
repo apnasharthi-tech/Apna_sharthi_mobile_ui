@@ -12,9 +12,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.apnasarthi.R
 
 @Composable
 fun CustomerDetailsCard(
@@ -39,7 +41,7 @@ fun CustomerDetailsCard(
 
         // TITLE
         Text(
-            text = "Customer Details",
+            text = stringResource(R.string.customer_details),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
@@ -47,7 +49,7 @@ fun CustomerDetailsCard(
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "We will use this information for delivery",
+            text = stringResource(R.string.delivery_info_use),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -58,8 +60,8 @@ fun CustomerDetailsCard(
         AppTextField(
             value = customerName,
             onValueChange = onNameChange,
-            label = "Full Name",
-            placeholder = "Enter your name"
+            label = stringResource(R.string.full_name),
+            placeholder = stringResource(R.string.enter_name)
         )
 
         Spacer(modifier = Modifier.height(14.dp))
@@ -68,20 +70,20 @@ fun CustomerDetailsCard(
         AppTextField(
             value = customerPhone,
             onValueChange = onPhoneChange,
-            label = "Phone Number",
-            placeholder = "Enter mobile number",
+            label = stringResource(R.string.phone_number),
+            placeholder = stringResource(R.string.enter_phone),
             isNumberOnly = true
         )
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        if (title == "Transport Services") {
+        if (title == stringResource(R.string.transport_services)) {
             // Pickup ADDRESS
             AppTextField(
                 value = customerPickupAddress ?: "",
                 onValueChange = onPickupAddressChange,
-                label = "Pickup Address",
-                placeholder = "House no, street, city, pincode",
+                label = stringResource(R.string.pickup_add),
+                placeholder = stringResource(R.string.add_placeholder),
                 singleLine = false,
                 minLines = 3
             )
@@ -92,8 +94,8 @@ fun CustomerDetailsCard(
             AppTextField(
                 value = customerDropAddress ?: "",
                 onValueChange = onDropAddressChange,
-                label = "Drop Address",
-                placeholder = "House no, street, city, pincode",
+                label = stringResource(R.string.drop_add),
+                placeholder = stringResource(R.string.add_placeholder),
                 singleLine = false,
                 minLines = 3
             )
@@ -105,8 +107,8 @@ fun CustomerDetailsCard(
             AppTextField(
                 value = customerAddress ?: "",
                 onValueChange = onAddressChange,
-                label = "Delivery Address",
-                placeholder = "House no, street, city, pincode",
+                label = stringResource(R.string.del_add),
+                placeholder = stringResource(R.string.add_placeholder),
                 singleLine = false,
                 minLines = 3
             )
@@ -130,7 +132,7 @@ fun CustomerDetailsCard(
             Spacer(modifier = Modifier.width(6.dp))
 
             Text(
-                text = "Your data is safe and used only for order confirmation",
+                text = stringResource(R.string.data_safe_conf),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

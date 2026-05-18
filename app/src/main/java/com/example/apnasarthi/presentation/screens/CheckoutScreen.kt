@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,6 +37,8 @@ import com.example.apnasarthi.utils.CommonUtils
 import com.example.apnasarthi.utils.NetworkMonitor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.example.apnasarthi.R
+import com.example.apnasarthi.utils.isHindiHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,6 +99,7 @@ fun CheckoutScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
+                    .navigationBarsPadding()
                     .background(Background)
             ) {
 
@@ -115,7 +119,7 @@ fun CheckoutScreen(navController: NavController) {
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = Color(0xFF111827),
                             modifier = Modifier
                                 .size(26.dp)
@@ -127,7 +131,7 @@ fun CheckoutScreen(navController: NavController) {
 
                     Column {
                         Text(
-                            text = "Checkout",
+                            text = stringResource(R.string.checkout),
                             color = TextPrimary,
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
@@ -193,7 +197,7 @@ fun CheckoutScreen(navController: NavController) {
                         ) {
 
                             Text(
-                                text = "Ready to Place Order",
+                                text = stringResource(R.string.ready_for_place_order),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -201,7 +205,7 @@ fun CheckoutScreen(navController: NavController) {
                             Spacer(modifier = Modifier.height(2.dp))
 
                             Text(
-                                text = "Fast confirmation via WhatsApp",
+                                text = stringResource(R.string.whatsApp_conf),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -222,7 +226,7 @@ fun CheckoutScreen(navController: NavController) {
                             ) {
 
                                 Text(
-                                    text = "TOTAL",
+                                    text = stringResource(R.string.total),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -273,7 +277,7 @@ fun CheckoutScreen(navController: NavController) {
                             Column {
 
                                 Text(
-                                    text = "Secure Order Confirmation",
+                                    text = stringResource(R.string.secure_order_conf),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -281,7 +285,7 @@ fun CheckoutScreen(navController: NavController) {
                                 Spacer(modifier = Modifier.height(4.dp))
 
                                 Text(
-                                    text = "Your order details will be shared on WhatsApp and confirmed instantly by our team.",
+                                    text = stringResource(R.string.order_success_msg),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     lineHeight = MaterialTheme.typography.bodySmall.lineHeight
@@ -303,56 +307,90 @@ fun CheckoutScreen(navController: NavController) {
 
                             val phone = CommonUtils.phone
 
-                            val message = buildString {
+                            val message = if (isHindiHelper()) {
 
-                                append("🛒 *ORDER CONFIRMATION REQUEST FOR ( $title )*\n")
-                                append("══════════════════════\n\n")
+                                buildString {
 
-                                // CUSTOMER DETAILS (NEW)
-                                append("👤 *Customer Details*\n")
-                                append("• Name    : $customerName\n")
-                                append("• Phone   : $customerPhone\n")
-                                append("• Address : $customerAddress\n\n")
+                                    append("🛒 *ऑर्डर कन्फर्मेशन रिक्वेस्ट FOR ( $title )*\n")
+                                    append("══════════════════════\n\n")
 
-                                // Header
-                                append("Thank you for choosing *ApnaSarthi* ️\n")
-                                append("Please find your order details below.\n\n")
+                                    append("👤 *ग्राहक विवरण*\n")
+                                    append("• नाम    : $customerName\n")
+                                    append("• फोन   : $customerPhone\n")
+                                    append("• पता : $customerAddress\n\n")
 
-                                // Order Info
-                                append("📦 *Order Information*\n")
-                                append("• Order ID : $orderId\n")
-                                append("• Status   : Awaiting Confirmation\n\n")
+                                    append("*ApnaSarthi* चुनने के लिए धन्यवाद ️\n")
+                                    append("कृपया नीचे आपके ऑर्डर का विवरण देखें।\n\n")
 
-                                // Receipt Header
-                                append("🧾 *ORDER RECEIPT*\n")
-                                append("──────────────────────\n")
+                                    append("📦 *ऑर्डर जानकारी*\n")
+                                    append("• ऑर्डर आईडी : $orderId\n")
+                                    append("• स्थिति   : पुष्टि की प्रतीक्षा में\n\n")
 
-                                // Items
-                                items.forEach { item ->
+                                    append("🧾 *ऑर्डर रसीद*\n")
+                                    append("──────────────────────\n")
 
-                                    val itemTotal = item.price * item.quantity
+                                    items.forEach { item ->
+                                        val itemTotal = item.price * item.quantity
+                                        append(
+                                            item.name.take(14).padEnd(16) +
+                                                    "${item.quantity}x".padEnd(6) +
+                                                    "₹$itemTotal\n"
+                                        )
+                                    }
 
-                                    append(
-                                        item.name.take(14).padEnd(16) +
-                                                "${item.quantity}x".padEnd(6) +
-                                                "₹$itemTotal\n"
-                                    )
+                                    append("──────────────────────\n")
+
+                                    append("*${"कुल राशि".padEnd(22)}₹$total*\n")
+
+                                    append("══════════════════════\n\n")
+
+                                    append("कृपया ऑर्डर कन्फर्म करें और डिलीवरी विवरण साझा करें।\n\n")
+
+                                    append("धन्यवाद,\n")
+                                    append("*ApnaSarthi टीम*")
                                 }
 
-                                append("──────────────────────\n")
+                            } else {
+                                buildString {
 
-                                // Total
-                                append(
-                                    "*${"Grand Total".padEnd(22)}₹$total*\n"
-                                )
+                                    append("🛒 *ORDER CONFIRMATION REQUEST FOR ( $title )*\n")
+                                    append("══════════════════════\n\n")
 
-                                append("══════════════════════\n\n")
+                                    append("👤 *Customer Details*\n")
+                                    append("• Name    : $customerName\n")
+                                    append("• Phone   : $customerPhone\n")
+                                    append("• Address : $customerAddress\n\n")
 
-                                // Footer
-                                append("Kindly confirm the order and share delivery details.\n\n")
+                                    append("Thank you for choosing *ApnaSarthi* ️\n")
+                                    append("Please find your order details below.\n\n")
 
-                                append("Thank you,\n")
-                                append("*ApnaSarthi Team*")
+                                    append("📦 *Order Information*\n")
+                                    append("• Order ID : $orderId\n")
+                                    append("• Status   : Awaiting Confirmation\n\n")
+
+                                    append("🧾 *ORDER RECEIPT*\n")
+                                    append("──────────────────────\n")
+
+                                    items.forEach { item ->
+                                        val itemTotal = item.price * item.quantity
+                                        append(
+                                            item.name.take(14).padEnd(16) +
+                                                    "${item.quantity}x".padEnd(6) +
+                                                    "₹$itemTotal\n"
+                                        )
+                                    }
+
+                                    append("──────────────────────\n")
+
+                                    append("*${"Grand Total".padEnd(22)}₹$total*\n")
+
+                                    append("══════════════════════\n\n")
+
+                                    append("Kindly confirm the order and share delivery details.\n\n")
+
+                                    append("Thank you,\n")
+                                    append("*ApnaSarthi Team*")
+                                }
                             }
 
                             val intent = Intent(Intent.ACTION_VIEW).apply {
@@ -396,7 +434,7 @@ fun CheckoutScreen(navController: NavController) {
                             Spacer(modifier = Modifier.width(10.dp))
 
                             Text(
-                                text = "Place Order via WhatsApp",
+                                text = stringResource(R.string.place_order_on_whatsApp),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -407,7 +445,7 @@ fun CheckoutScreen(navController: NavController) {
 
                     // TRUST TEXT
                     Text(
-                        text = "100% secure & instant order confirmation",
+                        text = stringResource(R.string.confirmation_on_whatsApp),
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.labelMedium,
@@ -431,7 +469,7 @@ fun CheckoutScreen(navController: NavController) {
 
             // CART SECTION
             Text(
-                text = "Your Cart",
+                text = stringResource(R.string.your_cart),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 16.dp)

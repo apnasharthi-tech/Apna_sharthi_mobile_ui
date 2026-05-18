@@ -1,5 +1,8 @@
 package com.example.apnasarthi.presentation.screens
 
+import android.graphics.BitmapFactory
+import android.util.Log
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -23,9 +26,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,6 +42,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import coil.compose.AsyncImage
+import coil.compose.rememberAsyncImagePainter
 import com.example.apnasarthi.domain.model.CartItem
 import com.example.apnasarthi.presentation.components.NetworkDialog
 import com.example.apnasarthi.presentation.navigation.Screen
@@ -47,6 +57,9 @@ import com.example.apnasarthi.ui.theme.thirdGreen
 import com.example.apnasarthi.utils.CommonUtils
 import com.example.apnasarthi.utils.NetworkMonitor
 import kotlinx.coroutines.launch
+import com.example.apnasarthi.R
+import com.example.apnasarthi.utils.CommonUtils.getBitmapFronString
+import com.example.apnasarthi.utils.isHindiHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,9 +89,9 @@ fun OrderEssentialScreen(navController: NavController) {
         .previousBackStackEntry
         ?.savedStateHandle
         ?.get<String>("service_title")
-        ?: "Order Essentials"
+        ?: stringResource(R.string.order_essentials)
 
-    val categories = CommonUtils.categories
+    val categories = if (isHindiHelper()) CommonUtils.categoriesHi else CommonUtils.categoriesEn
 
     var selectedCategory by remember {
         mutableStateOf(categories.first())
@@ -109,16 +122,28 @@ fun OrderEssentialScreen(navController: NavController) {
 
     val cartTotalPrice by remember {
         derivedStateOf {
-            CommonUtils.categories
-                .flatMap { it.items }
-                .sumOf { item ->
-                    (cart[item.name] ?: 0) * item.price
-                }
+            if (isHindiHelper()) {
+                CommonUtils.categoriesHi
+                    .flatMap { it.items }
+                    .sumOf { item ->
+                        (cart[item.name] ?: 0) * item.price
+                    }
+            } else {
+                CommonUtils.categoriesEn
+                    .flatMap { it.items }
+                    .sumOf { item ->
+                        (cart[item.name] ?: 0) * item.price
+                    }
+            }
         }
     }
 
     fun getCartDetails(): List<CartItem> {
-        return CommonUtils.categories
+        val category =
+            if (isHindiHelper()) CommonUtils.categoriesHi
+            else CommonUtils.categoriesEn
+
+        return category
             .flatMap { it.items }
             .mapNotNull { item ->
                 val qty = cart[item.name] ?: 0
@@ -141,6 +166,7 @@ fun OrderEssentialScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
+                    .navigationBarsPadding()
                     .background(Background)
             ) {
 
@@ -160,7 +186,7 @@ fun OrderEssentialScreen(navController: NavController) {
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = Color(0xFF111827),
                             modifier = Modifier
                                 .size(26.dp)
@@ -180,7 +206,7 @@ fun OrderEssentialScreen(navController: NavController) {
                         )
 
                         Text(
-                            text = "Fresh essentials delivered fast",
+                            text = stringResource(R.string.fresh_essential_fast_del),
                             color = TextSecondary,
                             style = MaterialTheme.typography.bodySmall
                         )
@@ -195,7 +221,7 @@ fun OrderEssentialScreen(navController: NavController) {
                     onValueChange = { searchQuery = it },
                     placeholder = {
                         Text(
-                            "Search groceries, fruits, dairy...",
+                            stringResource(R.string.search_item),
                             color = TextSecondary
                         )
                     },
@@ -234,6 +260,7 @@ fun OrderEssentialScreen(navController: NavController) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .navigationBarsPadding()
                         .padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
@@ -242,13 +269,13 @@ fun OrderEssentialScreen(navController: NavController) {
                     Column {
 
                         Text(
-                            text = "$cartItemsCount Items",
+                            text = "$cartItemsCount ${stringResource(R.string.items)}",
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
                         )
 
                         Text(
-                            text = "₹$cartTotalPrice Total",
+                            text = "₹$cartTotalPrice ${stringResource(R.string.total)}",
                             color = TextSecondary
                         )
                     }
@@ -281,7 +308,7 @@ fun OrderEssentialScreen(navController: NavController) {
                     ) {
                         Icon(Icons.Outlined.ShoppingCart, null)
                         Spacer(Modifier.width(6.dp))
-                        Text("Checkout")
+                        Text(stringResource(R.string.checkout))
                     }
                 }
             }
@@ -379,8 +406,8 @@ fun OrderEssentialScreen(navController: NavController) {
                     top = 12.dp,
                     bottom = 100.dp
                 ),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filteredItems) { item ->
                     val quantity = cart[item.name] ?: 0
@@ -398,40 +425,64 @@ fun OrderEssentialScreen(navController: NavController) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(110.dp)
+                                    .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
                                     .background(
                                         Brush.verticalGradient(
                                             colors = listOf(
                                                 Color(0xFFF8FAFC),
-                                                Color(0xFFF1F5F9)
+                                                Color(0xFFEFF6FF)
                                             )
                                         )
                                     )
                             ) {
 
-                                // BADGE
+                                // IMAGE
+                                val bitmap = remember(item.name) {
+                                    getBitmapFronString(item.image)
+                                }
+
+                                AsyncImage(
+                                    model = bitmap,
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(12.dp),
+                                    contentScale = ContentScale.Fit,
+                                    colorFilter = ColorFilter.tint(
+                                        Color.White,
+                                        blendMode = BlendMode.DstIn
+                                    )
+                                )
+
+                                // TOP GRADIENT OVERLAY (gives premium look)
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(40.dp)
+                                        .background(
+                                            Brush.verticalGradient(
+                                                colors = listOf(
+                                                    Color(0x22000000),
+                                                    Color.Transparent
+                                                )
+                                            )
+                                        )
+                                )
+
+                                // BADGE (premium floating style)
                                 Box(
                                     modifier = Modifier
                                         .align(Alignment.TopStart)
-                                        .padding(8.dp)
+                                        .padding(10.dp)
                                         .clip(RoundedCornerShape(50))
                                         .background(Color(0xFF111827))
-                                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                                        .padding(horizontal = 10.dp, vertical = 4.dp)
                                 ) {
                                     Text(
-                                        "Fresh",
+                                        text = stringResource(R.string.fresh),
                                         color = Color.White,
                                         style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                }
-
-                                // ICON
-                                Box(
-                                    modifier = Modifier.align(Alignment.Center)
-                                ) {
-                                    Text(
-                                        text = "🥦",
-                                        fontSize = 34.sp
+                                        fontWeight = FontWeight.SemiBold
                                     )
                                 }
                             }
@@ -454,7 +505,7 @@ fun OrderEssentialScreen(navController: NavController) {
                                 Spacer(Modifier.height(2.dp))
 
                                 Text(
-                                    text = item.quantity,
+                                    text = "${item.quantity} ${item.type}",
                                     color = Color(0xFF94A3B8),
                                     style = MaterialTheme.typography.labelSmall
                                 )
@@ -476,7 +527,7 @@ fun OrderEssentialScreen(navController: NavController) {
                                     Spacer(Modifier.width(6.dp))
 
                                     Text(
-                                        text = "Best price",
+                                        text = stringResource(R.string.best_price),
                                         color = Color(0xFF94A3B8),
                                         style = MaterialTheme.typography.labelSmall
                                     )
@@ -499,7 +550,7 @@ fun OrderEssentialScreen(navController: NavController) {
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "+ ADD",
+                                            text = "+ ${stringResource(R.string.add)}",
                                             color = Color.White,
                                             fontWeight = FontWeight.Bold,
                                             style = MaterialTheme.typography.labelMedium

@@ -13,14 +13,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.apnasarthi.ui.theme.PrimaryGreen
+import com.example.apnasarthi.R
 
 @Composable
 fun LoginBottomSection(
-    btnText : String,
+    btnText: String,
     enabled: Boolean,
     onContinue: () -> Unit
 ) {
@@ -52,7 +54,7 @@ fun LoginBottomSection(
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "By continuing, you agree to Terms & Privacy Policy",
+            text = stringResource(R.string.login_tc),
             fontSize = 12.sp,
             color = Color.Gray,
             textAlign = TextAlign.Center,

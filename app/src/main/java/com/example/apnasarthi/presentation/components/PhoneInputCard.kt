@@ -14,10 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.apnasarthi.ui.theme.PrimaryGreen
+import com.example.apnasarthi.R
 
 @Composable
 fun PhoneInputCard(
@@ -31,11 +33,11 @@ fun PhoneInputCard(
             .background(
                 color = Color.Transparent,
             )
-            .padding(10.dp,35.dp)
+            .padding(10.dp, 35.dp)
     ) {
 
         Text(
-            text = "Mobile Number",
+            text = stringResource(R.string.phone_number),
             fontSize = 13.sp,
             color = Color.Gray
         )
@@ -51,7 +53,7 @@ fun PhoneInputCard(
                 Text("+91", color = Color.Black)
             },
             placeholder = {
-                Text("Enter mobile number")
+                Text(stringResource(R.string.enter_phone))
             },
             singleLine = true,
             keyboardOptions = KeyboardOptions(

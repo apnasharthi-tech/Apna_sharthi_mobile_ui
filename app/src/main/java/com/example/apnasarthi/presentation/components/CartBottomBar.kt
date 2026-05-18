@@ -1,5 +1,6 @@
 package com.example.apnasarthi.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.example.apnasarthi.domain.model.EssentialItem
 import com.example.apnasarthi.ui.theme.thirdGreen
 import com.example.apnasarthi.utils.CommonUtils.riderDetailsMessage
+import com.example.apnasarthi.R
+import com.example.apnasarthi.utils.isHindiHelper
 
 @Composable
 fun CartBottomBar(
@@ -43,7 +47,7 @@ fun CartBottomBar(
     onPlaceOrder: (String) -> Unit
 ) {
 
-    val isFormValid = if (title == "Transport Services") {
+    val isFormValid = if (title == stringResource(R.string.transport_services)) {
         customerName.isNotBlank() &&
                 customerPhone.length == 10 &&
                 customerPickupAddress.isNotBlank() &&
@@ -55,6 +59,10 @@ fun CartBottomBar(
                 customerAddress.isNotBlank() &&
                 selectedList.isNotEmpty()
     }
+
+    val orderEss = stringResource(R.string.order_essentials)
+    val onlineSer = stringResource(R.string.online_services)
+    val transSer = stringResource(R.string.transport_services)
 
     Surface(
         tonalElevation = 10.dp,
@@ -75,7 +83,7 @@ fun CartBottomBar(
 
             // ================= COLLAPSED VIEW =================
             if (!isOpen) {
-                if (title == "Transport Services" || title == "Online Services") {
+                if (title == transSer || title == onlineSer) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -89,14 +97,14 @@ fun CartBottomBar(
                             ),
                             enabled = selectedList.isNotEmpty(),
                         ) {
-                            if (title == "Online Services") {
+                            if (title == onlineSer) {
                                 Icon(Icons.Outlined.TaskAlt, null)
                                 Spacer(Modifier.width(6.dp))
-                                Text("Ask Us")
+                                Text(stringResource(R.string.ask_us))
                             } else {
                                 Icon(Icons.Outlined.CarRental, null)
                                 Spacer(Modifier.width(6.dp))
-                                Text("Schedule Ride")
+                                Text(stringResource(R.string.schedule_ride))
                             }
                         }
                     }
@@ -108,15 +116,15 @@ fun CartBottomBar(
                     ) {
 
                         Column {
-                            if (title == "Order Essentials") {
+                            if (title == orderEss) {
                                 Text(
-                                    text = "₹$total Total",
+                                    text = "₹$total ${stringResource(R.string.total)}",
                                     fontWeight = FontWeight.Bold
                                 )
                             }
 
                             Text(
-                                text = "${selectedList.size} items",
+                                text = "${selectedList.size} ${stringResource(R.string.items)}",
                                 style = MaterialTheme.typography.labelSmall
                             )
                         }
@@ -131,7 +139,7 @@ fun CartBottomBar(
                         ) {
                             Icon(Icons.Outlined.ShoppingCart, null)
                             Spacer(Modifier.width(6.dp))
-                            Text("Checkout")
+                            Text(stringResource(R.string.checkout))
                         }
                     }
                 }
@@ -160,62 +168,98 @@ fun CartBottomBar(
 
                 Button(
                     onClick = {
-                        if (title == "Transport Services") {
+                        if (title == transSer) {
                             onPlaceOrder(
                                 riderDetailsMessage(
                                     customerName,
                                     customerPhone,
-                                    "Ride",
+                                    if (isHindiHelper()) "सवारी" else "Ride",
                                     customerPickupAddress,
                                     customerDropAddress,
-                                    orderId = "ORD-${(1000..9999).random()}"
+                                    orderId = "ORD-${(1000..9999).random()}",
+                                    isHindiHelper()
                                 )
                             )
                         } else {
                             val message = buildString {
+                                if (isHindiHelper()) {
 
-                                append("🛒 *ORDER CONFIRMATION REQUEST FOR ( $title )*\n")
-                                append("══════════════════════\n\n")
-
-                                // CUSTOMER DETAILS (NEW)
-                                append("👤 *Customer Details*\n")
-                                append("• Name    : $customerName\n")
-                                append("• Phone   : $customerPhone\n")
-                                append("• Address : $customerAddress\n\n")
-
-                                // Header
-                                append("Thank you for choosing *ApnaSarthi* ️\n")
-                                append("Please find your order details below.\n\n")
-
-                                // Order Info
-                                append("📦 *Order Information*\n")
-                                append("• Status   : Awaiting Confirmation\n\n")
-
-                                // Receipt Header
-                                append("🧾 *ORDER RECEIPT*\n")
-                                append("──────────────────────\n")
-
-                                selectedList.forEach { item ->
-                                    if (title == "Order Essentials") {
-                                        append("• ${item.name} ×1 ₹${item.price}\n")
-                                    } else {
-                                        append("• ${item.name}\n")
-                                    }
-                                }
-
-                                append("──────────────────────\n")
-
-                                // TOTAL
-                                if (title == "Order Essentials") {
-                                    append("💰 *Grand Total: ₹$total*\n")
+                                    append("🛒 *ऑर्डर कन्फर्मेशन रिक्वेस्ट FOR ( $title )*\n")
                                     append("══════════════════════\n\n")
+
+                                    append("👤 *ग्राहक विवरण*\n")
+                                    append("• नाम    : $customerName\n")
+                                    append("• फोन   : $customerPhone\n")
+                                    append("• पता : $customerAddress\n\n")
+
+                                    append("*ApnaSarthi* चुनने के लिए धन्यवाद ️\n")
+                                    append("कृपया नीचे आपके ऑर्डर का विवरण देखें।\n\n")
+
+                                    append("📦 *ऑर्डर जानकारी*\n")
+                                    append("• स्थिति   : पुष्टि की प्रतीक्षा में\n\n")
+
+                                    append("🧾 *ऑर्डर रसीद*\n")
+                                    append("──────────────────────\n")
+
+                                    selectedList.forEach { item ->
+                                        if (title == orderEss) {
+                                            append("• ${item.name} ×1 ₹${item.price}\n")
+                                        } else {
+                                            append("• ${item.name}\n")
+                                        }
+                                    }
+
+                                    append("──────────────────────\n")
+
+                                    if (title == orderEss) {
+                                        append("💰 *कुल राशि: ₹$total*\n")
+                                        append("══════════════════════\n\n")
+                                    }
+
+                                    append("कृपया ऑर्डर कन्फर्म करें और डिलीवरी विवरण साझा करें।\n\n")
+
+                                    append("धन्यवाद,\n")
+                                    append("*ApnaSarthi टीम*")
+
+                                } else {
+
+                                    append("🛒 *ORDER CONFIRMATION REQUEST FOR ( $title )*\n")
+                                    append("══════════════════════\n\n")
+
+                                    append("👤 *Customer Details*\n")
+                                    append("• Name    : $customerName\n")
+                                    append("• Phone   : $customerPhone\n")
+                                    append("• Address : $customerAddress\n\n")
+
+                                    append("Thank you for choosing *ApnaSarthi* ️\n")
+                                    append("Please find your order details below.\n\n")
+
+                                    append("📦 *Order Information*\n")
+                                    append("• Status   : Awaiting Confirmation\n\n")
+
+                                    append("🧾 *ORDER RECEIPT*\n")
+                                    append("──────────────────────\n")
+
+                                    selectedList.forEach { item ->
+                                        if (title == orderEss) {
+                                            append("• ${item.name} ×1 ₹${item.price}\n")
+                                        } else {
+                                            append("• ${item.name}\n")
+                                        }
+                                    }
+
+                                    append("──────────────────────\n")
+
+                                    if (title == orderEss) {
+                                        append("💰 *Grand Total: ₹$total*\n")
+                                        append("══════════════════════\n\n")
+                                    }
+
+                                    append("Kindly confirm the order and share delivery details.\n\n")
+
+                                    append("Thank you,\n")
+                                    append("*ApnaSarthi Team*")
                                 }
-
-                                // Footer
-                                append("Kindly confirm the order and share delivery details.\n\n")
-
-                                append("Thank you,\n")
-                                append("*ApnaSarthi Team*")
                             }
                             onPlaceOrder(message)
                         }
@@ -230,13 +274,13 @@ fun CartBottomBar(
                 ) {
                     Icon(Icons.Default.ShoppingCartCheckout, null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Place Order via WhatsApp")
+                    Text(stringResource(R.string.place_order_on_whatsApp))
                 }
 
                 Spacer(Modifier.height(8.dp))
 
                 Text(
-                    text = "100% secure & instant confirmation",
+                    text = stringResource(R.string.confirmation_on_whatsApp),
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelMedium

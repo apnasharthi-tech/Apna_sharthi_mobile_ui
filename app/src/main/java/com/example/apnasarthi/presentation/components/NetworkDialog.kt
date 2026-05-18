@@ -11,11 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.apnasarthi.R
 
 @Composable
 fun NetworkDialog(
@@ -44,7 +46,7 @@ fun NetworkDialog(
 
         title = {
             Text(
-                text = "No Internet Connection",
+                text = stringResource(R.string.no_internet),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF111827),
@@ -59,7 +61,7 @@ fun NetworkDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "You're offline",
+                    text = stringResource(R.string.online_msg),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF374151),
@@ -69,7 +71,7 @@ fun NetworkDialog(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Please check your internet connection and try again to continue using the app.",
+                    text = stringResource(R.string.internet_msg),
                     fontSize = 13.sp,
                     color = Color(0xFF6B7280),
                     textAlign = TextAlign.Center,
@@ -90,7 +92,7 @@ fun NetworkDialog(
                     .padding(horizontal = 12.dp)
             ) {
                 Text(
-                    text = "Retry",
+                    text = stringResource(R.string.retry),
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )

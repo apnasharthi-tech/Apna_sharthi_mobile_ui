@@ -33,7 +33,9 @@ data class Category(
 data class EssentialItem(
     val name: String,
     val price: Double,
-    val quantity: String
+    val quantity: String,
+    val type: String? = "",
+    val image: String? = null
 )
 
 @Parcelize

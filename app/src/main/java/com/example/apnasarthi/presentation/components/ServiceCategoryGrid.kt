@@ -33,11 +33,13 @@ import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material.icons.outlined.Wallet
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import com.example.apnasarthi.R
 
 @Composable
 fun ServiceCategoryGrid(
-    title: String = "Services",
+    title: String = stringResource(R.string.services),
     categories: List<HomeCategory>,
     onClick: (HomeCategory) -> Unit = {}
 ) {

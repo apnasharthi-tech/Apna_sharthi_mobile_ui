@@ -1,5 +1,135 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Apna Sharthi</string>
     <string name="splash_logo_name">Safar Aapka, Saathi Hum!</string>
     <string name="splash_footer">Safe Rides. Trusted People.</string>
+
+    <string name="home">Home</string>
+    <string name="services">Services</string>
+    <string name="wallet">Wallet</string>
+    <string name="profile">Profile</string>
+
+    <string name="brand_footer">ApnaSharthi</string>
+    <string name="brand_sub_footer">Simple • Reliable • Built for India</string>
+    <string name="footer_tc">© 2026 All rights reserved</string>
+    <string name="login_tc">By continuing, you agree to Terms &amp; Privacy Policy</string>
+
+    <string name="ask_us">Ask Us</string>
+    <string name="schedule_ride">Schedule Ride</string>
+    <string name="total">Total</string>
+    <string name="items">items</string>
+    <string name="item">Item</string>
+    <string name="checkout">Checkout</string>
+    <string name="ride">Ride</string>
+    <string name="place_order_on_whatsApp">Place Order via WhatsApp</string>
+    <string name="confirmation_on_whatsApp">100% secure &amp; instant order confirmation</string>
+    <string name="order_summary">Order Summary</string>
+    <string name="item_in_order">items in your order</string>
+    <string name="qty">Qty</string>
+    <string name="price">Price</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="price_with_text_msg">Prices include all applicable taxes</string>
+    <string name="back">Back</string>
+    <string name="essential_delivered_fast">Essentials delivered fast</string>
+    <string name="search_item" tools:ignore="TypographyEllipsis">Search groceries, fruits, dairy...</string>
+    <string name="fast_easy_to_learn">Fast &amp; easy to learn</string>
+    <string name="comfortable_and_safe_ride">Comfortable &amp; fast ride</string>
+    <string name="selected" tools:ignore="PrivateResource">Selected</string>
+    <string name="choose_ride">Choose Service</string>
+    <string name="choose_service">Choose Service</string>
+    <string name="best_provided">Bests provided</string>
+    <string name="added">Added</string>
+    <string name="add">Add</string>
+    <string name="customer_details">Customer Details</string>
+    <string name="delivery_info_use">We will use this information for delivery</string>
+    <string name="full_name">Full Name</string>
+    <string name="enter_name">Enter your name</string>
+    <string name="phone_number">Mobile Number</string>
+    <string name="enter_phone">Enter mobile number</string>
+    <string name="pickup_add">Pickup Address</string>
+    <string name="add_placeholder">House no, street, city, pincode</string>
+    <string name="drop_add">Drop Address</string>
+    <string name="del_add">Delivery Address</string>
+    <string name="data_safe_conf">Your data is safe and used only for order confirmation</string>
+    <string name="user">User</string>
+    <string name="hi">Hi</string>
+    <string name="what_to_do_today">What would you like to do today?</string>
+    <string name="search_service" tools:ignore="TypographyEllipsis">Search services...</string>
+    <string name="no_internet">No Internet Connection</string>
+    <string name="online_msg" tools:ignore="StringEscaping">You`re offline</string>
+    <string name="internet_msg">Please check your internet connection and try again to continue using the app.</string>
+    <string name="retry">Retry</string>
+
+    <string name="order_confirm">Order Confirmed</string>
+    <string name="order_success_msg">Your order has been successfully placed via WhatsApp. Our team will contact you shortly.</string>
+    <string name="order_details">Order Details</string>
+    <string name="order_id">Order ID</string>
+    <string name="status">Status</string>
+    <string name="status_pending">Pending Confirmation</string>
+    <string name="continue_shopping">Continue Shopping</string>
+    <string name="back_to_home">Back to Home</string>
+
+    <string name="quick_service">Quick Service Access</string>
+    <string name="skip">Skip for now</string>
+    <string name="or">or</string>
+
+    <string name="ready_for_place_order">Ready to Place Order</string>
+    <string name="whatsApp_conf">Fast confirmation via WhatsApp</string>
+    <string name="secure_order_conf">Secure Order Confirmation</string>
+    <string name="your_cart">Your Cart</string>
+
+    <string name="prees_back_again">Press back again to exit</string>
+    <string name="exit">Exit</string>
+
+    <string name="order_essentials">Order Essentials</string>
+    <string name="farming_support">Farming Support</string>
+    <string name="book_services">Book Services</string>
+    <string name="transport_services">Transport Services</string>
+    <string name="sell_products">Sell Products</string>
+    <string name="online_services">Online Services</string>
+    <string name="help_support">Help &amp; Support</string>
+
+    <string name="fast_and_safe_ride">Fast &amp; safe rides near you</string>
+    <string name="grocery_dele">Daily groceries at your doorstep</string>
+    <string name="book_service_msg">Electrician, Plumber, Carpenter</string>
+    <string name="sell_prod_msg">Earn money from home easily</string>
+    <string name="online_services_msg">Digital &amp; government services at your fingertips</string>
+
+    <string name="working">Working on this....</string>
+
+    <string name="welcome_text">Welcome to Apna Sharthi</string>
+    <string name="welcome_sub_text">India`s smartest partner</string>
+    <string name="continue_txt">Continue</string>
+    <string name="fresh_essential_fast_del">Fresh essentials delivered fast</string>
+    <string name="fresh">Fresh</string>
+    <string name="best_price">Best price</string>
+
+    <!-- Menu Items -->
+    <string name="account_settings">Account Settings</string>
+    <string name="my_orders">My Orders</string>
+    <string name="payment_methods">Payment Methods</string>
+    <string name="support">Support</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="my_setting">Setting</string>
+    <string name="logout">Logout</string>
+
+    <!-- Toast Messages -->
+    <string name="account_settings_clicked">Account Settings Clicked</string>
+    <string name="my_orders_clicked">My Orders Clicked</string>
+    <string name="payment_methods_clicked">Payment Methods Clicked</string>
+    <string name="support_clicked">Support Clicked</string>
+    <string name="privacy_policy_clicked">Privacy Policy Clicked</string>
+    <string name="my_setting_clicked">Setting Clicked</string>
+    <string name="logout_clicked">Logout Clicked</string>
+
+    <string name="confirm_logout">Confirm Logout</string>
+    <string name="logout_msg">You will be signed out of your account. Do you want to continue?</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="language">Language</string>
+    <string name="language_clicked">Language clicked</string>
+
+    <string name="select_language">Select Language</string>
+    <string name="english">English</string>
+    <string name="hindi">Hindi</string>
+
 </resources>
