@@ -34,7 +34,7 @@
             android:label="@string/app_name"
             android:theme="@style/Theme.ApnaSarthi"
             android:windowSoftInputMode="adjustResize"
-            tools:ignore="RedundantLabel">
+            tools:ignore="MissingClass,RedundantLabel">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

@@ -174,4 +174,11 @@
     <string name="english">अंग्रेज़ी</string>
     <string name="hindi">हिंदी</string>
 
+    <string name="support_agent">सपोर्ट एजेंट</string>
+    <string name="support_text">हम आपकी सहायता के लिए यहाँ हैं</string>
+    <string name="close">बंद करें</string>
+    <string name="call_now">अभी कॉल करें</string>
+    <string name="confirm_call">कॉल की पुष्टि करें</string>
+    <string name="call">कॉल</string>
+
 </resources>

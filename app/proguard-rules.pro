@@ -19,3 +19,44 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Basic Android rules
+# Keep annotations & debug info
+-keepattributes SourceFile,LineNumberTable,*Annotation*
+
+# Your app code (MOST IMPORTANT)
+-keep class com.apnasarthi.** { *; }
+
+# Navigation
+-keep class androidx.navigation.** { *; }
+-dontwarn androidx.navigation.**
+
+# Retrofit / OkHttp
+-keep class retrofit2.** { *; }
+-keep class okhttp3.** { *; }
+-dontwarn retrofit2.**
+-dontwarn okhttp3.**
+
+# Gson (if used)
+-keep class com.google.gson.** { *; }
+
+# Coroutines
+-keep class kotlinx.coroutines.** { *; }
+-dontwarn kotlinx.coroutines.**
+
+# Coil
+-keep class coil.** { *; }
+-dontwarn coil.**
+# Compose + Navigation safe rules
+-keep class androidx.navigation.compose.** { *; }
+-keep class androidx.compose.runtime.** { *; }
+-keep class androidx.compose.ui.** { *; }
+-keep class androidx.activity.compose.** { *; }
+
+# Keep all composable destinations
+-keepclassmembers class * {
+    @androidx.compose.runtime.Composable *;
+}
+
+# Keep ViewModel classes (important for login/dashboard crash)
+-keep class * extends androidx.lifecycle.ViewModel { *; }
